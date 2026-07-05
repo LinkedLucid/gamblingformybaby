@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risk-Free Casino ✨</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="floating-background"></div>
+
+    <button class="nav-btn hidden" id="btn-back">🔙 Hub</button>
+    <button class="nav-btn hidden" id="btn-bag">🎒 Bag</button>
+
+    <div id="loading-screen" class="screen">
+        <div class="loading-content">
+            <div class="spinner">🌸</div>
+            <h1>Happy 1 Year!</h1>
+            <p>Loading your surprises... ✨</p>
+        </div>
+    </div>
+
+    <div id="main-menu" class="screen hidden">
+        <div class="menu-container">
+            <h2>🎀 Minigame Hub 🎀</h2>
+            <p>Pick your risk-free poison!</p>
+            
+            <div class="game-grid">
+                <div class="game-card" id="btn-wheel">
+                    <div class="game-icon">🎡</div>
+                    <h3>Poké Wheel</h3>
+                    <p>Spin the wheels to catch 'em all!</p>
+                </div>
+                
+                <div class="game-card" id="btn-pokedex">
+                    <div class="game-icon">📖</div>
+                    <h3>Pokédex</h3>
+                    <p>Track your collection!</p>
+                </div>
+
+                <div class="game-card locked">
+                    <div class="game-icon">🔒</div>
+                    <h3>Coming Soon</h3>
+                    <p>More fun on the way...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="game-wheel" class="screen hidden">
+        <div class="machine wheel-machine">
+            <h2 id="wheel-title">🎀 Gen Wheel 🎀</h2>
+            
+            <div id="multi-spin-controls">
+                <button onclick="attemptMultiSpin(5, 'rare')" class="multi-btn rare-btn">x5 Spin (Cost: 1 Rare)</button>
+                <button onclick="attemptMultiSpin(10, 'epic')" class="multi-btn epic-btn">x10 Spin (Cost: 1 Epic)</button>
+            </div>
+
+            <div class="wheel-box">
+                <div class="pointer">▼</div>
+                <canvas id="wheel-canvas" width="280" height="280"></canvas>
+            </div>
+
+            <div id="multi-wheel-grid" class="hidden"></div>
+
+            <button id="spinBtn">SPIN!</button>
+            <div id="message">Spin to pick a Generation!</div>
+
+            <div id="reward-area">
+                <div class="capsule">
+                    <div class="capsule-top" id="cap-top"></div>
+                    <div class="capsule-bottom"></div>
+                    <div class="capsule-button"></div>
+                    <img id="pokemon-img" src="" alt="pokemon">
+                </div>
+                <div class="reward-info">
+                    <div class="badge" id="gen-badge">Gen 1</div>
+                    <div class="badge" id="rarity-badge">Legendary</div>
+                </div>
+                <div id="reward-types" class="dex-types" style="margin-top: 10px;">
+                    </div>
+            </div>
+
+            <div id="multi-reward-area" class="hidden"></div>
+        </div>
+    </div>
+
+    <div id="screen-inventory" class="screen hidden">
+        <div class="machine inventory-machine">
+            <h2>🎒 Your Collection 🎒</h2>
+            <p class="inv-subtitle">Trade 5 of the same rarity for 1 of the next!</p>
+            
+            <div class="inventory-scroll-area" id="inventory-content">
+                </div>
+        </div>
+
+        <div id="craft-anim-modal" class="modal hidden">
+            <div class="craft-anim-wrapper" id="craft-vortex">
+                </div>
+        </div>
+
+        <div id="craft-modal" class="modal hidden">
+            <div class="modal-content">
+                <h3>✨ Trade Successful! ✨</h3>
+                <p>You crafted a <span id="craft-tier-name">Rare</span> Pokémon!</p>
+                <div class="capsule">
+                    <div class="capsule-top" id="craft-cap-top"></div>
+                    <div class="capsule-bottom"></div>
+                    <div class="capsule-button"></div>
+                    <img id="craft-pokemon-img" src="" alt="pokemon">
+                </div>
+                <button onclick="closeCraftModal()" style="margin-top: 15px;">Awesome!</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="screen-pokedex" class="screen hidden">
+        <div class="machine pokedex-machine">
+            <h2>📖 Pokédex 📖</h2>
+            
+            <div class="dex-controls">
+                <select id="dex-gen-select" onchange="renderPokedexGrid()">
+                    <option value="1">Generation 1</option>
+                    <option value="2">Generation 2</option>
+                    <option value="3">Generation 3</option>
+                    <option value="4">Generation 4</option>
+                    <option value="5">Generation 5</option>
+                    <option value="6">Generation 6</option>
+                    <option value="7">Generation 7</option>
+                    <option value="8">Generation 8</option>
+                    <option value="9">Generation 9</option>
+                </select>
+                <div id="dex-progress" class="dex-progress">0 / 151 Owned</div>
+            </div>
+
+            <div class="pokedex-grid" id="pokedex-grid">
+                </div>
+        </div>
+
+        <div id="dex-modal" class="modal hidden">
+            <div class="modal-content dex-modal-content">
+                <button class="close-btn" onclick="closeDexModal()">✖</button>
+                
+                <div id="dex-loading" class="dex-loading">Fetching Data... 🌸</div>
+                
+                <div id="dex-content" class="hidden">
+                    <h3 id="dex-name">Bulbasaur</h3>
+                    <div class="badge" id="dex-ownership-badge">Owned 💖</div>
+                    
+                    <div class="dex-image-container">
+                        <img id="dex-detail-img" src="" alt="pokemon">
+                    </div>
+
+                    <div class="dex-actions" id="dex-actions">
+                        <button id="dex-fav-btn" class="dex-action-btn">🤍 Favorite</button>
+                        <button id="dex-shiny-btn" class="dex-action-btn" onclick="toggleShiny()">✨ Shiny</button>
+                    </div>
+
+                    <div id="dex-forms" class="dex-forms">
+                        </div>
+                    
+                    <div class="dex-types" id="dex-types">
+                        </div>
+                    
+                    <p class="dex-desc" id="dex-desc">A strange seed was planted on its back at birth. The plant sprouts and grows with this Pokémon.</p>
+                    
+                    <div class="dex-stats">
+                        <div class="stat-row"><span class="stat-label">HP</span><div class="stat-bar"><div class="stat-fill hp" id="stat-hp"></div></div><span class="stat-val" id="val-hp">0</span></div>
+                        <div class="stat-row"><span class="stat-label">ATK</span><div class="stat-bar"><div class="stat-fill atk" id="stat-atk"></div></div><span class="stat-val" id="val-atk">0</span></div>
+                        <div class="stat-row"><span class="stat-label">DEF</span><div class="stat-bar"><div class="stat-fill def" id="stat-def"></div></div><span class="stat-val" id="val-def">0</span></div>
+                        <div class="stat-row"><span class="stat-label">SP.ATK</span><div class="stat-bar"><div class="stat-fill spa" id="stat-spa"></div></div><span class="stat-val" id="val-spa">0</span></div>
+                        <div class="stat-row"><span class="stat-label">SP.DEF</span><div class="stat-bar"><div class="stat-fill spd" id="stat-spd"></div></div><span class="stat-val" id="val-spd">0</span></div>
+                        <div class="stat-row"><span class="stat-label">SPEED</span><div class="stat-bar"><div class="stat-fill spe" id="stat-spe"></div></div><span class="stat-val" id="val-spe">0</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="select-modal" class="modal hidden">
+        <div class="modal-content select-modal-content">
+            <button class="close-btn" onclick="closeSelectModal()">✖</button>
+            <h3 id="select-modal-title">Select Pokémon</h3>
+            <p id="select-modal-subtitle">Pick 5 Pokémon</p>
+            
+            <div id="select-grid" class="inv-grid selection-grid">
+                </div>
+            
+            <button id="select-confirm-btn" disabled style="margin-top: 20px;">Confirm Selection</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
